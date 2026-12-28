@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./modules/limine.nix
     ./modules/laptop.nix
     ./modules/gpu.nix
     ./modules/miseshell.nix
@@ -10,12 +11,6 @@
   ];
 
   # Boot
-  boot.loader.limine = {
-    enable = true;
-    maxGenerations = 5;
-    style.interface.branding = "shimo";
-    style.graphicalTerminal.font.scale = "2x2";
-  };
   boot.loader.efi.canTouchEfiVariables = true;
   systemd.tpm2.enable = false;
   boot.initrd.systemd.tpm2.enable = false;
