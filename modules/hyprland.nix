@@ -3,9 +3,6 @@
   programs.hyprland.enable = true;
   programs.firefox.enable = true;
 
-  # Until we install the NVIDIA driver
-  boot.blacklistedKernelModules = [ "nouveau" ];
-
   # Sound
   security.rtkit.enable = true;
   services.pipewire = {

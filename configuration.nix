@@ -2,7 +2,9 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./modules/desktop.nix
+    ./modules/laptop.nix
+    ./modules/gpu.nix
+    ./modules/hyprland.nix
     ./modules/zen.nix
   ];
 
