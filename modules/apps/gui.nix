@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  programs.firefox.enable = true;
   programs.steam.enable = false;
 
   environment.systemPackages = with pkgs; [
@@ -17,16 +18,5 @@
 
     # Games
     prismlauncher
-
-    # Terminal
-    bat
-    btop
-    ripgrep
-    tmux
-    fastfetch
-    tree
-    unzip
-    gh
-    claude-code
   ];
 }

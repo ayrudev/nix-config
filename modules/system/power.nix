@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   # Closing the lid sleeps, then hibernates after 30 minutes
   services.logind.settings.Login = {
@@ -22,5 +22,6 @@
     };
   };
 
-  environment.systemPackages = [ pkgs.hypridle ];
+  # Battery level for programs that ask over D-Bus (miseShell's bar)
+  services.upower.enable = true;
 }

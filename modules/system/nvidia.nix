@@ -1,9 +1,7 @@
 { ... }:
 {
-  nixpkgs.config.allowUnfree = true;
-
+  # Only loaded by the "nvidia" boot entry (see gpu.nix)
   services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
-  hardware.graphics.enable = true;
 
   hardware.nvidia = {
     branch = "legacy_580";

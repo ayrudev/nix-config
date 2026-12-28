@@ -1,74 +1,36 @@
-{ config, lib, pkgs, ... }:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix
-    ./modules/apps.nix
-    ./modules/luciole.nix
-    ./modules/syncthing.nix
-    ./modules/limine.nix
-    ./modules/laptop.nix
-    ./modules/gpu.nix
-    ./modules/miseshell.nix
-    ./modules/hyprland.nix
-    ./modules/zen.nix
+
+    # System: boot, disks, hardware, and the basics
+    ./modules/system/boot.nix
+    ./modules/system/storage.nix
+    ./modules/system/power.nix
+    ./modules/system/gpu.nix
+    ./modules/system/network.nix
+    ./modules/system/locale.nix
+    ./modules/system/nix.nix
+    ./modules/system/users.nix
+    ./modules/system/yubikey.nix
+
+    # Desktop: Hyprland, miseShell, and what they rely on
+    ./modules/desktop/hyprland.nix
+    ./modules/desktop/miseshell.nix
+    ./modules/desktop/audio.nix
+    ./modules/desktop/fonts.nix
+
+    # Apps
+    ./modules/apps/cli.nix
+    ./modules/apps/gui.nix
+    ./modules/apps/zen.nix
+    ./modules/apps/luciole.nix
+
+    # Services
+    ./modules/services/syncthing.nix
   ];
 
-  # Boot
-  boot.loader.efi.canTouchEfiVariables = true;
-  systemd.tpm2.enable = false;
-  boot.initrd.systemd.tpm2.enable = false;
-
-  # Disk
-  fileSystems."/".options = [ "compress=zstd" "noatime" ];
-  fileSystems."/home".options = [ "compress=zstd" "noatime" ];
-  fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
-  swapDevices = [ { device = "/swap/swapfile"; } ];
-
-  # Hibernation
-  boot.resumeDevice = "/dev/mapper/cryptroot";
-  boot.kernelParams = [ "resume_offset=533760" ];
-
-  # Network and region
-  networking.hostName = "shimo";
-  networking.networkmanager.enable = true;
-  time.timeZone = "America/Sao_Paulo";
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  # Readable text on the 4K screen
-  console = {
-    earlySetup = true;
-    font = "ter-v32n";
-    packages = [ pkgs.terminus_font ];
-  };
-
-  # User
-  programs.zsh.enable = true;
-  users.users.ayru = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ];
-    shell = pkgs.zsh;
-  };
-
-  # YubiKey
-  services.pcscd.enable = true;
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
-
-  # Programs
-  environment.systemPackages = with pkgs; [
-    cryptsetup
-    rsync
-    git
-    neovim
-    stow
-    eza
-    fzf
-    fd
-    zoxide
-    oh-my-posh
-  ];
-
+  # Never change this after install, even when upgrading NixOS:
+  # it tells modules which defaults to keep for old data (databases, etc.)
   system.stateVersion = "26.11";
 }

@@ -4,7 +4,6 @@ let
   intelOnly = config.specialisation != { };
 in
 {
-  nixpkgs.config.allowUnfree = true;
   hardware.graphics.enable = true;
 
   # Default: no NVIDIA driver, and the card turned off
