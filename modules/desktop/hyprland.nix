@@ -22,4 +22,8 @@
     bibata-cursors
     papirus-icon-theme
   ];
+
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1"; # Chromium/Electron apps (Spotify, Vesktop, Obsidian) run natively on Wayland
+  };
 }
