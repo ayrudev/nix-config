@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ./modules/apps.nix
     ./modules/luciole.nix
+    ./modules/syncthing.nix
     ./modules/limine.nix
     ./modules/laptop.nix
     ./modules/gpu.nix
