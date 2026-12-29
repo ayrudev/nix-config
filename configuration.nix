@@ -13,6 +13,7 @@
     ./modules/system/nix.nix
     ./modules/system/users.nix
     ./modules/system/yubikey.nix
+    ./modules/system/fingerprint.nix
 
     # Desktop: Hyprland, miseShell, and what they rely on
     ./modules/desktop/hyprland.nix
