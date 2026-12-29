@@ -1,10 +1,11 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   # True in the default system, false in the NVIDIA entry
   intelOnly = config.specialisation != { };
 in
 {
   hardware.graphics.enable = true;
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ]; # video encoding
 
   # Default: no NVIDIA driver, and the card turned off
   boot.blacklistedKernelModules = lib.mkIf intelOnly [
