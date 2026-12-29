@@ -6,6 +6,7 @@
     # System: boot, disks, hardware, and the basics
     ./modules/system/boot.nix
     ./modules/system/storage.nix
+    ./modules/system/snapshots.nix
     ./modules/system/power.nix
     ./modules/system/gpu.nix
     ./modules/system/network.nix
