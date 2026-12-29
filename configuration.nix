@@ -23,6 +23,7 @@
 
     # Apps
     ./modules/apps/cli.nix
+    ./modules/apps/neovim.nix
     ./modules/apps/gui.nix
     ./modules/apps/zen.nix
     ./modules/apps/luciole.nix

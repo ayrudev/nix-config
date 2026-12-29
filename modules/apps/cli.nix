@@ -3,7 +3,6 @@
   environment.systemPackages = with pkgs; [
     # Essentials
     git
-    neovim
     stow
     rsync
     cryptsetup
