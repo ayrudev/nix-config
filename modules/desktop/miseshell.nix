@@ -9,6 +9,12 @@
   networking.firewall.allowedTCPPorts = [ 53317 ];
   networking.firewall.allowedUDPPorts = [ 53317 ];
 
+  # Off by default. Some apps ask for the admin password with it
+  security.polkit.enablePkexecWrapper = true;
+
+  # Opens terminal apps, like Neovim from the file manager, in Kitty (see ~/.config/xdg-terminals.list)
+  xdg.terminal-exec.enable = true;
+
   environment.systemPackages = with pkgs; [
     quickshell
 
