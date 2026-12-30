@@ -18,6 +18,7 @@
     tmux
 
     # Utilities
+    yubikey-manager
     btop
     fastfetch
     tree
